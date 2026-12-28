@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T17:09:18.293Z",
+  "generatedAt": "2026-12-28T17:20:20.965Z",
   "profile": {
     "siteName": "一角",
     "name": "",
@@ -301,13 +301,13 @@
       "status": "已上线",
       "year": "2025",
       "role": "开发",
-      "link": "",
+      "link": "https://1404413577.github.io/shudu/",
       "repo": "https://github.com/1404413577/shudu",
       "cover": "signal",
       "featured": false,
       "order": 8,
       "createdAt": "2025-05-15T09:00:00.000Z",
-      "updatedAt": "2025-08-07T06:59:56.000Z"
+      "updatedAt": "2026-12-28T17:20:20.964Z"
     }
   ],
   "notes": [
