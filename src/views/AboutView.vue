@@ -1,0 +1,752 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useSiteStore } from '@/stores/site'
+import ParticleField from '@/components/ParticleField.vue'
+import AppIcon from '@/components/AppIcon.vue'
+
+const store = useSiteStore()
+
+const profile = computed(() => store.profile)
+const initial = computed(() => store.displayName.trim().charAt(0) || '✳')
+const email = computed(() => profile.value?.email.trim() ?? '')
+const socials = computed(() => profile.value?.socials ?? [])
+const bioParagraphs = computed(() =>
+  (profile.value?.bio ?? '')
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean),
+)
+const localFirstNote = computed(
+  () => store.publishedNotes.find((note) => note.id === 'n-local-first') ?? store.publishedNotes[0] ?? null,
+)
+
+const siteSteps = [
+  {
+    num: '01',
+    title: '浏览器里的数据库',
+    text: '个人资料、作品和手记都保存在 IndexedDB 里。刷新页面、关掉标签页再回来，它们都还在。',
+  },
+  {
+    num: '02',
+    title: '一份种子文件',
+    text: '第一次打开时，浏览器会读取 seed.json 作为初始内容。你在编辑台导出的文件，就是下一次发布的起点。',
+  },
+  {
+    num: '03',
+    title: '一个 Docker 容器',
+    text: 'Vue 构建出的静态文件由 Nginx 提供，整个网站装在一个容器里，一条命令就能跑起来。',
+  },
+]
+
+const stack = ['Vue 3', 'Vite', 'TypeScript', 'IndexedDB', 'Pinia', 'Vue Router', 'marked', 'Docker', 'Nginx']
+</script>
+
+<template>
+  <div class="about-page">
+    <section class="page-hero">
+      <div class="page-hero-particles">
+        <ParticleField :density="46" :link-distance="112" />
+      </div>
+      <div class="container page-hero-inner">
+        <div class="page-hero-top" v-reveal>
+          <span class="eyebrow">ABOUT / 关于</span>
+          <span class="pill">NICE TO MEET YOU</span>
+        </div>
+        <h1 class="page-title display" v-reveal="60">
+          关于我，<br /><em>以及这个角落。</em>
+        </h1>
+      </div>
+    </section>
+
+    <section class="about-intro">
+      <div class="container about-grid">
+        <figure class="portrait glass" v-reveal>
+          <div class="portrait-frame">
+            <img
+              v-if="profile?.avatar"
+              :src="profile.avatar"
+              :alt="`${store.displayName} 的头像`"
+            />
+            <template v-else>
+              <span class="portrait-orb orb-a" aria-hidden="true"></span>
+              <span class="portrait-orb orb-b" aria-hidden="true"></span>
+              <span class="portrait-ring" aria-hidden="true"></span>
+              <span class="portrait-mark" aria-hidden="true">✳</span>
+              <span class="portrait-initial">{{ initial }}</span>
+            </template>
+          </div>
+          <figcaption class="portrait-caption">
+            <div class="portrait-name">
+              <strong>{{ store.displayName }}</strong>
+              <span>{{ profile?.role || '独立创作者' }}</span>
+            </div>
+            <div class="portrait-meta">
+              <span class="pill"><AppIcon name="map-pin" :size="12" /> {{ profile?.location || '某处' }}</span>
+              <span class="pill portrait-status"><span class="dot dot-pulse"></span>{{ profile?.availability || '开放合作' }}</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <div class="bio-col" v-reveal="80">
+          <span class="eyebrow">HELLO / 你好</span>
+          <h2 class="bio-title display">很高兴认识你，<br />我是<em>{{ store.displayName }}</em>。</h2>
+          <div class="bio-text">
+            <p v-for="(paragraph, index) in bioParagraphs" :key="index">{{ paragraph }}</p>
+            <p v-if="!bioParagraphs.length" class="muted">
+              还没有填写个人简介。去编辑台写下关于你的几段话吧。
+            </p>
+          </div>
+
+          <dl class="bio-facts glass">
+            <div>
+              <dt>EMAIL</dt>
+              <dd>
+                <a v-if="email" :href="`mailto:${email}`">{{ email }}</a>
+                <RouterLink v-else to="/studio?tab=profile">去编辑台填写</RouterLink>
+              </dd>
+            </div>
+            <div>
+              <dt>LOCATION</dt>
+              <dd>{{ profile?.location || '某处' }}</dd>
+            </div>
+            <div>
+              <dt>STATUS</dt>
+              <dd>{{ profile?.availability || '开放合作' }}</dd>
+            </div>
+          </dl>
+
+          <div class="bio-actions">
+            <RouterLink to="/work" class="btn btn-primary">
+              看看我的作品
+              <AppIcon name="arrow-right" :size="14" />
+            </RouterLink>
+            <RouterLink to="/studio?tab=profile" class="link-arrow">
+              编辑关于页
+            </RouterLink>
+            <a
+              v-for="item in socials"
+              :key="item.label"
+              :href="item.url"
+              :target="item.url.startsWith('mailto:') ? undefined : '_blank'"
+              :rel="item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
+              class="link-arrow"
+            >
+              {{ item.label }}
+              <AppIcon name="arrow-up-right" :size="12" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="profile?.timeline?.length" class="section timeline-section">
+      <div class="container">
+        <div class="section-head" v-reveal>
+          <div class="section-head-copy">
+            <span class="eyebrow">TIMELINE / 时间线</span>
+            <h2 class="section-title">一些<em>路过的站。</em></h2>
+            <p class="section-desc">不一定是大事，但都是让我变成现在这样的时刻。</p>
+          </div>
+          <RouterLink to="/studio?tab=profile" class="link-arrow">
+            编辑时间线
+            <AppIcon name="arrow-right" :size="14" />
+          </RouterLink>
+        </div>
+
+        <ol class="timeline">
+          <li
+            v-for="(item, index) in profile.timeline"
+            :key="`${item.year}-${index}`"
+            class="timeline-item glass"
+            v-reveal="index * 60"
+          >
+            <span class="timeline-year">{{ item.year }}</span>
+            <div class="timeline-content">
+              <h3>{{ item.title }}</h3>
+              <p v-if="item.description">{{ item.description }}</p>
+            </div>
+            <span class="timeline-dot" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section v-if="profile?.skills?.length" class="section skills-section">
+      <div class="container">
+        <div class="section-head" v-reveal>
+          <div class="section-head-copy">
+            <span class="eyebrow">TOOLKIT / 技能与工具</span>
+            <h2 class="section-title">我常用的<em>几样东西。</em></h2>
+            <p class="section-desc">不算什么都会，只是把几件喜欢的事，慢慢做得更熟一点。</p>
+          </div>
+          <RouterLink to="/studio?tab=profile" class="link-arrow">
+            编辑技能
+            <AppIcon name="arrow-right" :size="14" />
+          </RouterLink>
+        </div>
+
+        <div class="skills-grid">
+          <article
+            v-for="(group, index) in profile.skills"
+            :key="group.group"
+            class="skill-card glass"
+            v-reveal="index * 70"
+          >
+            <span class="skill-index">{{ String(index + 1).padStart(2, '0') }}</span>
+            <h3>{{ group.group }}</h3>
+            <ul class="skill-items">
+              <li v-for="item in group.items" :key="item">{{ item }}</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about-site" class="site-section">
+      <div class="container">
+        <div class="site-inner glass" v-reveal>
+          <div class="site-head">
+            <span class="eyebrow">UNDER THE HOOD / 关于这个网站</span>
+            <h2 class="site-title display">这个网站，<br /><em>是怎么运转的。</em></h2>
+            <p class="site-lead">
+              它没有后端，没有数据库服务器，也没有账号系统。所有内容都住在你的浏览器里——这既是一种限制，也是一种自由。
+            </p>
+          </div>
+
+          <div class="site-steps">
+            <article v-for="step in siteSteps" :key="step.num" class="site-step">
+              <span class="step-num">{{ step.num }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+            </article>
+          </div>
+
+          <div class="site-foot">
+            <div class="site-stack-row">
+              <span class="stack-label">BUILT WITH</span>
+              <span v-for="item in stack" :key="item" class="stack-item">{{ item }}</span>
+            </div>
+            <div class="site-actions">
+              <RouterLink to="/studio?tab=data" class="btn btn-primary">
+                打开编辑台
+                <AppIcon name="arrow-right" :size="14" />
+              </RouterLink>
+              <RouterLink
+                v-if="localFirstNote"
+                :to="`/notes/${localFirstNote.id}`"
+                class="link-arrow"
+              >
+                读读建站手记
+                <AppIcon name="arrow-right" :size="14" />
+              </RouterLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.page-hero {
+  position: relative;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.page-hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.page-title {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+}
+
+.about-intro {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.portrait {
+  margin: 0;
+  min-width: 0;
+  padding: 0.75rem 0.75rem 1.1rem;
+  border-radius: 32px;
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.orb-a {
+  top: -18%;
+  right: -22%;
+  width: 70%;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.orb-b {
+  bottom: -24%;
+  left: -18%;
+  width: 62%;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.portrait-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin-slow 26s linear infinite;
+}
+
+.portrait-mark {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.portrait-initial {
+  position: absolute;
+  bottom: 6%;
+  left: 8%;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-shadow: 0 18px 40px rgba(7, 11, 24, 0.25);
+}
+
+.portrait-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 0.55rem 0;
+}
+
+.portrait-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.portrait-name strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.portrait-name span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.portrait-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.portrait-status {
+  color: var(--ink);
+}
+
+.bio-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.bio-title {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  line-height: 1.25;
+}
+
+.bio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.95;
+}
+
+.bio-facts {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.4rem 1.3rem;
+  border-radius: 22px;
+}
+
+.bio-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bio-facts > div:last-child {
+  border-bottom: 0;
+}
+
+.bio-facts dt {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.bio-facts dd {
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.bio-facts a {
+  color: var(--accent);
+  transition: opacity 0.2s ease;
+}
+
+.bio-facts a:hover {
+  opacity: 0.75;
+}
+
+.bio-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 24px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(6px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  box-shadow: var(--shadow-md);
+}
+
+.timeline-year {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.45rem 0.7rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.timeline-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.timeline-content p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  border-radius: 26px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  box-shadow: var(--shadow-md);
+}
+
+.skill-index {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.skill-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-items li {
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* Site section */
+.site-section {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.site-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.8rem, 4.5vw, 3.5rem);
+  border-radius: 36px;
+}
+
+.site-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 720px;
+}
+
+.site-title {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+}
+
+.site-lead {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+
+.site-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.site-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.4rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.site-step:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.site-step h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.site-step p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.85;
+}
+
+.site-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-stack-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stack-label {
+  margin-right: 0.4rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.stack-item {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    max-width: 420px;
+  }
+
+  .skills-grid,
+  .site-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .timeline-dot {
+    display: none;
+  }
+}
+</style>

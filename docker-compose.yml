@@ -1,0 +1,10 @@
+services:
+  yijiao:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yijiao-personal-site:latest
+    container_name: yijiao-site
+    ports:
+      - "8080:80"
+    restart: unless-stopped

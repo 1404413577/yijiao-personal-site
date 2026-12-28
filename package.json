@@ -1,0 +1,29 @@
+{
+  "name": "yijiao-personal-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "一角 · 本地优先的个人主页，Vue 3 + IndexedDB + Docker",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/noto-sans-sc": "^6.0.0",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vue-tsc": "^3.4.5"
+  }
+}
