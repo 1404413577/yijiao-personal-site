@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "generatedAt": "2026-12-28T17:09:18.293Z",
   "profile": {
     "siteName": "一角",
     "name": "",
@@ -15,7 +15,7 @@
     "socials": [
       {
         "label": "GitHub",
-        "url": "https://github.com"
+        "url": "https://github.com/1404413577"
       },
       {
         "label": "即刻",
@@ -87,132 +87,227 @@
   },
   "projects": [
     {
-      "id": "p-morning-radio",
-      "title": "晨间电台",
-      "summary": "一档在通勤路上刚好听完的小节目，每期十五分钟，只聊一件具体的小事。",
-      "description": "## 为什么做\n\n我发现自己收藏了很多「稍后再听」，却很少真的回头去听。于是想做一个没有负担的节目：一期只讲一件事，十五分钟以内，听完就能出门。\n\n## 做了什么\n\n- 确定「十五分钟、一件事、不请嘉宾」的三个约束，让每期内容都有清晰的边界\n- 设计了一套轻量的选题流程：从日常疑问出发，查资料、写初稿、录制成音频\n- 用最简单的录音设备和剪辑软件完成制作，把精力留给内容本身\n\n## 现在的样子\n\n节目更新到第 12 期，收到了一些听众的来信。有人说它在洗碗的时候陪了自己一会儿，这大概是我能想到的最好的评价。",
+      "id": "p-smart-resume",
+      "title": "智能简历生成器",
+      "summary": "本地优先的在线简历编辑器：结构化填写、10 套模板实时预览，支持导出 PDF / Word 与 AI 润色。",
+      "description": "## 为什么做\n\n找工作的时候，简历工具要么模板千篇一律，要么把个人经历上传到别人的服务器。我想做一个**数据留在浏览器里**的简历编辑器：打开就能写，写完就能导出，不需要注册账号。\n\n## 做了什么\n\n- **结构化编辑**：个人信息、工作经历、教育背景、技能、项目、证书、语言等章节统一管理。\n- **实时预览**：A4 所见即所得，支持缩放、章节拖拽排序与头像位置调整。\n- **10 套模板**：现代单栏、经典单栏、紧凑高密度、高管商务、学术简洁、清单极简、时间轴、头像栏、杂志编辑、技术网格。\n- **设计工作室**：版式、配色、字体、页边距集中调整，修改即时生效。\n- **导出**：PDF 走浏览器打印（矢量文字、ATS 友好），Word 使用 `docx` 生成 `.docx`。\n- **JD 匹配与 ATS 检查**：本地提取岗位关键词，分析覆盖率与缺失项。\n- **AI 助手**：兼容 OpenAI 接口与 Gemini，可对话生成内容并一键应用到对应章节。\n- **本地保存**：IndexedDB 自动保存，支持多简历、版本历史、JSON 导入导出与 PWA 离线使用。\n\n## 技术栈\n\nVue 3 · Vite · Pinia · Dexie（IndexedDB）· Element Plus · docx · vite-plugin-pwa",
       "highlights": [
-        "每期 15 分钟，只聊一件具体的小事",
-        "从选题到上线，形成了一套可持续的轻量流程",
-        "更新 12 期，收到第一封听众来信"
+        "10 套模板 + A4 实时预览，支持章节拖拽排序",
+        "PDF / Word 双格式导出，PDF 为矢量文字、ATS 友好",
+        "JD 关键词匹配与 ATS 友好度检查",
+        "数据保存在 IndexedDB，支持多简历与版本历史"
       ],
       "tags": [
-        "播客",
-        "内容",
-        "长期项目"
+        "Vue 3",
+        "IndexedDB",
+        "AI",
+        "效率工具"
       ],
-      "status": "进行中",
+      "status": "已上线",
       "year": "2026",
-      "role": "策划 / 制作",
-      "link": "",
-      "repo": "",
+      "role": "设计 / 开发",
+      "link": "https://1404413577.github.io/smart-resume-generator/",
+      "repo": "https://github.com/1404413577/smart-resume-generator",
       "cover": "signal",
       "featured": true,
       "order": 1,
-      "createdAt": "2026-03-02T09:00:00.000Z",
-      "updatedAt": "2026-12-10T09:00:00.000Z"
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "updatedAt": "2026-05-09T15:28:39.000Z"
     },
     {
-      "id": "p-walk-map",
-      "title": "周末散步地图",
-      "summary": "收录城市里适合慢慢走的路线：不赶景点，只标注树荫、长椅和可以坐下来喝一杯的地方。",
-      "description": "## 为什么做\n\n旅行攻略总是告诉你「必去」，但很少有人告诉你哪里可以「待着」。我想做一份相反的指南：不追求打卡效率，只关心走起来舒不舒服。\n\n## 做了什么\n\n- 用脚步丈量了 8 条路线，记录每一段的树荫、坡度、洗手间和休息点\n- 设计了一张可以离线打开的地图页面，所有路线数据存在浏览器本地\n- 为每条路线写了一段短短的「散步说明」，而不是密密麻麻的景点介绍\n\n## 回头看\n\n最受欢迎的不是最有名的那条路线，而是一条沿着旧铁路改造的步道。人们好像真的更想去一个可以慢慢走的地方。",
+      "id": "p-zhishiku",
+      "title": "知识库 Zhishiku",
+      "summary": "基于 Vue 3 的纯前端个人知识库：Markdown 编辑、全文搜索、双向链接、思维导图与关系图谱。",
+      "description": "## 为什么做\n\n笔记越写越多之后，真正难的是**找回来**和**连起来**。Zhishiku 是一个纯前端的知识库，把文档管理、Markdown 编辑、全文搜索和知识图谱放在同一个本地应用里。\n\n## 做了什么\n\n- **文档管理**：文件夹树、拖拽移动、置顶、收藏、批量删除、标签过滤、最近文档与统计。\n- **Markdown 编辑与阅读**：Tiptap 编辑器，支持分屏预览、专注模式、目录导航、阅读进度、Mermaid、公式、代码高亮与 `[[双向链接]]`。\n- **搜索与知识发现**：FlexSearch 全文搜索，支持关键词、标签与排序；首页提供活跃热力图、词云、标签分布与月度趋势。\n- **关系图谱**：把文档关系、文件夹层级、双向链接和标签共现可视化。\n- **AI 辅助写作**：接入 AI 能力辅助整理与生成内容。\n- **本地优先**：数据保存在浏览器中，同时支持导入导出。\n\n## 技术栈\n\nVue 3 · Vite · Tiptap · FlexSearch · Excalidraw · Mermaid",
       "highlights": [
-        "实地走过 8 条路线，逐段记录休息点与树荫",
-        "离线可用的地图页面，数据保存在浏览器本地",
-        "每条路线配一篇短文，而不是景点清单"
+        "Markdown 编辑、分屏预览与专注模式",
+        "FlexSearch 全文搜索 + 标签过滤",
+        "双向链接与关系图谱可视化",
+        "活跃热力图、词云与内容统计"
       ],
       "tags": [
-        "地图",
-        "Side Project",
-        "Vue"
+        "Vue 3",
+        "Markdown",
+        "知识管理",
+        "AI"
       ],
       "status": "已上线",
-      "year": "2025",
+      "year": "2026",
       "role": "设计 / 开发",
-      "link": "https://example.com/walk-map",
-      "repo": "",
+      "link": "https://1404413577.github.io/zhishiku/#/",
+      "repo": "https://github.com/1404413577/zhishiku",
       "cover": "forest",
       "featured": true,
       "order": 2,
-      "createdAt": "2025-09-12T09:00:00.000Z",
-      "updatedAt": "2026-06-18T09:00:00.000Z"
+      "createdAt": "2026-02-20T09:00:00.000Z",
+      "updatedAt": "2026-07-17T10:36:09.000Z"
     },
     {
-      "id": "p-one-page",
-      "title": "一页手账",
-      "summary": "一个极简的每日记录工具：打开就写，写完就合上，没有账号，也没有多余的按钮。",
-      "description": "## 为什么做\n\n大多数笔记工具都在努力让我「多记一点」，但我需要的恰恰相反：一个只够写下一段话的地方。\n\n## 做了什么\n\n- 把界面压缩到一页纸：日期、正文、完成，没有侧边栏和标签树\n- 用 IndexedDB 保存每一篇记录，断网也能打开，数据只留在自己的设备上\n- 加入「只保留最近 30 天」的温和限制，让记录变成一件没有压力的事\n\n## 回头看\n\n上线后，我自己连续用了 200 多天。最大的收获不是写了多少字，而是每天有了一个和自己对话的固定时刻。",
+      "id": "p-moyu-blog",
+      "title": "墨屿 · 个人博客",
+      "summary": "一套完整可运行的个人博客：React 19 前台与后台 + Express 5 API + SQLite，单仓库 monorepo。",
+      "description": "## 为什么做\n\n想验证一个完整的博客产品可以有多轻：不需要外部数据库服务，不需要对象存储，也不需要 CDN。一个 Express 进程同时托管前台、后台与 API，数据落在单文件 SQLite 里。\n\n## 做了什么\n\n- **公开前台**：首页、文章归档、文章详情、关于与 404，支持 Markdown、代码高亮、阅读进度与深浅色主题。\n- **后台管理**：登录鉴权、概览、文章编辑器、分类标签、评论、订阅者与站点设置。\n- **API 服务**：Express 5 + `node:sqlite`，JWT Cookie 鉴权、bcryptjs 密码哈希、multer 上传、pinyin-pro 生成 slug。\n- **设计系统**：共享 `theme.css`，拟态玻璃风格、动态渐变光斑、磨砂面板与渐变描边。\n- **部署**：pnpm monorepo，多阶段 Dockerfile 与 docker-compose 编排。\n\n## 技术栈\n\nReact 19 · Vite 8 · Express 5 · SQLite · JWT · pnpm monorepo · Docker",
       "highlights": [
-        "一页纸的极简界面，打开即可书写",
-        "基于 IndexedDB 的本地存储，离线可用",
-        "连续使用 200+ 天，验证了「低压力记录」的价值"
+        "前台 + 后台 + API 的完整博客系统",
+        "单文件 SQLite，无需额外数据库服务",
+        "JWT Cookie 鉴权与后台内容管理",
+        "pnpm monorepo 与 Docker 部署"
       ],
       "tags": [
-        "工具",
-        "IndexedDB",
-        "Side Project"
+        "React",
+        "Express",
+        "SQLite",
+        "全栈"
       ],
       "status": "已上线",
-      "year": "2025",
-      "role": "产品 / 开发",
-      "link": "https://example.com/one-page",
-      "repo": "",
+      "year": "2026",
+      "role": "全栈开发",
+      "link": "",
+      "repo": "https://github.com/1404413577/moyu-blog",
       "cover": "cobalt",
       "featured": true,
       "order": 3,
-      "createdAt": "2025-04-20T09:00:00.000Z",
-      "updatedAt": "2026-02-11T09:00:00.000Z"
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "updatedAt": "2026-12-24T12:42:16.000Z"
     },
     {
-      "id": "p-windows",
-      "title": "一百个窗台",
-      "summary": "一个长期的拍摄计划：记录城市里一百个普通窗台，以及住在窗台后面的植物。",
-      "description": "## 为什么做\n\n我喜欢看别人家的窗台。那里没有刻意的布景，却总能看出一个人怎样对待自己的生活。\n\n## 做了什么\n\n- 用一年时间拍下 63 个窗台，尽量不打扰窗台的主人\n- 为每张照片写一段 100 字以内的观察笔记\n- 把照片整理成一本小册子的版式，目前还在继续拍摄\n\n## 现在的样子\n\n计划完成了一半多一点。最远的一次，我为了拍一个爬满常春藤的窗台，坐了一个小时的公交车。",
+      "id": "p-guitar-notes",
+      "title": "吉他学习笔记",
+      "summary": "本地优先的吉他练习与乐理笔记工具：Markdown、交互式指板、和弦识别与曲谱渲染。",
+      "description": "## 为什么做\n\n练琴时经常需要在「笔记」「指板图」「曲谱」之间来回切换。这个项目把它们放进同一个本地优先的网页工具里：笔记保存在 IndexedDB，指板可以点击发声，还能根据标记的音符推测和弦与音阶。\n\n## 做了什么\n\n- **笔记**：Markdown 编辑与实时预览，自动保存到 IndexedDB，支持分类、标签、搜索与恢复草稿。\n- **交互式指板**：点击格位添加标记，支持圆形 / 方形与多种颜色；Web Audio API 合成参考音。\n- **乐理分析**：根据标记音符推测音名、和弦与音阶，支持和弦构成音、转位、匹配分与音阶覆盖率。\n- **曲谱渲染**：在 Markdown 中插入 alphaTab 渲染的 AlphaTex 曲谱。\n- **导入导出**：单篇 Markdown / PDF、全部笔记 Markdown ZIP / 合并 PDF，以及版本化完整备份。\n- **外观**：浅色、深色与跟随系统三种主题。\n\n## 技术栈\n\nVue 3 · Vite · Pinia · Element Plus · md-editor-v3 · localForage · Web Audio API · alphaTab",
       "highlights": [
-        "已拍摄 63 / 100 个窗台",
-        "每张照片配一段百字观察笔记",
-        "正在整理成一本小册子"
+        "交互式指板：点击标记、合成发声、和弦与音阶识别",
+        "Markdown 笔记 + IndexedDB 自动保存",
+        "alphaTab 曲谱渲染",
+        "支持 Markdown / PDF / ZIP 多种导出"
       ],
       "tags": [
-        "摄影",
-        "长期项目"
+        "Vue 3",
+        "IndexedDB",
+        "音乐",
+        "工具"
+      ],
+      "status": "已上线",
+      "year": "2026",
+      "role": "设计 / 开发",
+      "link": "",
+      "repo": "https://github.com/1404413577/guitar-note-tool",
+      "cover": "rose",
+      "featured": false,
+      "order": 4,
+      "createdAt": "2026-04-05T09:00:00.000Z",
+      "updatedAt": "2026-07-26T14:26:33.000Z"
+    },
+    {
+      "id": "p-pocketpal-localdream",
+      "title": "PocketPal AI × LocalDream",
+      "summary": "在手机上本地运行的 AI 助手：离线对话、语音与工具调用，并集成 LocalDream 端侧图像生成。",
+      "description": "## 为什么做\n\n大多数 AI 应用只是把请求转发到别人的服务器。PocketPal 把模型放到手机本地：对话、语音和工具调用都在设备上完成，不需要账号，也不需要联网。\n\n## 做了什么\n\n- **端侧推理**：在手机 CPU / GPU / NPU 上运行语言模型，模型下载后即可离线使用。\n- **隐私优先**：提示词、回复与文档默认只留在设备上，只有主动开启联网功能时才离开手机。\n- **语音与工具**：支持本地语音与工具调用，可扩展 PalsHub 角色与能力。\n- **LocalDream 集成**：在 PocketPal 中接入 LocalDream 的端侧图像生成能力。\n- **开源**：MIT 协议，支持从源码构建，也可在 App Store / Google Play 获取。\n\n## 技术栈\n\nReact Native · TypeScript · 端侧推理 · LocalDream",
+      "highlights": [
+        "模型与对话完全在手机本地运行",
+        "无需账号，支持离线使用",
+        "集成 LocalDream 端侧图像生成",
+        "MIT 开源，支持源码构建"
+      ],
+      "tags": [
+        "TypeScript",
+        "AI",
+        "端侧",
+        "开源"
       ],
       "status": "进行中",
       "year": "2026",
-      "role": "摄影 / 编辑",
+      "role": "开发 / 集成",
       "link": "",
-      "repo": "",
-      "cover": "sun",
-      "featured": false,
-      "order": 4,
-      "createdAt": "2026-01-15T09:00:00.000Z",
-      "updatedAt": "2026-11-22T09:00:00.000Z"
-    },
-    {
-      "id": "p-slow-reading",
-      "title": "慢读俱乐部",
-      "summary": "一个每月只读一本书的小型共读计划，不追求读完，只希望有人一起把一本书聊透。",
-      "description": "## 为什么做\n\n读书会常常变成「进度打卡」，但我更想念的是那种读完一段就忍不住想找个人聊聊的感觉。\n\n## 计划怎么做\n\n- 每月只选一本书，不设打卡和进度要求\n- 每本书只组织一次线上聊天，围绕三个提前收集的问题展开\n- 把聊天里出现的延伸书单整理成一页纸，留给下个月\n\n## 目前进度\n\n还在写第一期的招募说明。想先把规则想清楚，再邀请第一批人进来。",
-      "highlights": [
-        "每月一本书，不设打卡与进度要求",
-        "围绕三个问题展开一次线上聊天",
-        "把延伸书单整理成一页纸"
-      ],
-      "tags": [
-        "阅读",
-        "社群"
-      ],
-      "status": "概念",
-      "year": "2026",
-      "role": "发起人",
-      "link": "",
-      "repo": "",
-      "cover": "rose",
+      "repo": "https://github.com/1404413577/pocketpal-ai-localdream",
+      "cover": "mono",
       "featured": false,
       "order": 5,
-      "createdAt": "2026-10-05T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-23T13:36:17.000Z"
+    },
+    {
+      "id": "p-personality-center",
+      "title": "性格测试中心",
+      "summary": "多维度性格测评应用：MBTI、大五人格、DISC、九型人格、EQ、霍兰德与学习风格，结果可视化。",
+      "description": "## 为什么做\n\n市面上的性格测试大多分散在不同网站，做完一次就找不到结果。这个项目把常见的性格与心理测评集中到一个应用里，统一记录历史结果，并用图表呈现差异。\n\n## 做了什么\n\n- **多种测评**：MBTI、大五人格（Big Five）、DISC、九型人格、EQ、霍兰德职业兴趣、学习风格与心理韧性等。\n- **测试流程**：测试介绍、答题、结果解读与历史记录，支持激活码访问。\n- **结果可视化**：使用 Chart.js 展示维度得分与类型分布。\n- **体验**：Vue 3 + Element Plus，粒子背景与响应式布局，支持中英文文案。\n- **部署**：GitHub Actions 自动构建并发布到 GitHub Pages。\n\n## 技术栈\n\nVue 3 · Vue Router · Element Plus · Chart.js · vue-i18n · Vite",
+      "highlights": [
+        "覆盖 MBTI、大五人格、DISC、九型人格等多种测评",
+        "Chart.js 结果可视化与历史记录",
+        "激活码访问与中英文界面",
+        "GitHub Actions 自动部署"
+      ],
+      "tags": [
+        "Vue 3",
+        "Chart.js",
+        "心理测评",
+        "可视化"
+      ],
+      "status": "进行中",
+      "year": "2026",
+      "role": "设计 / 开发",
+      "link": "",
+      "repo": "https://github.com/1404413577/test-mbti",
+      "cover": "cobalt",
+      "featured": false,
+      "order": 6,
+      "createdAt": "2026-03-10T09:00:00.000Z",
+      "updatedAt": "2026-05-27T09:51:29.000Z"
+    },
+    {
+      "id": "p-quiz-system",
+      "title": "智能测验系统",
+      "summary": "基于 Vue 3 + TypeScript 的智能出题与测验系统，支持 Gemini / Ollama 与多题型。",
+      "description": "## 为什么做\n\n想把「出题」这件事自动化：老师或自学者导入资料，选择题型，由 AI 生成测验，再在浏览器里完成答题与批改。\n\n## 做了什么\n\n- **多 AI 服务**：集成 Gemini API 与本地 Ollama 模型，通过环境变量切换配置。\n- **文件导入**：支持 `.txt`、`.docx`、`.md` 资料导入。\n- **多种题型**：单选、多选、判断、填空、简答。\n- **响应式界面**：基于 Vue 3 Composition API 与 TypeScript，适配桌面与移动端。\n\n## 技术栈\n\nVue 3 · TypeScript · Vite · Gemini API · Ollama",
+      "highlights": [
+        "Gemini 与本地 Ollama 双 AI 后端",
+        "支持 txt / docx / md 文件导入",
+        "单选、多选、判断、填空、简答五种题型",
+        "Vue 3 + TypeScript 响应式界面"
+      ],
+      "tags": [
+        "Vue 3",
+        "TypeScript",
+        "AI",
+        "教育"
+      ],
+      "status": "已上线",
+      "year": "2025",
+      "role": "开发",
+      "link": "",
+      "repo": "https://github.com/1404413577/quiz-system",
+      "cover": "sun",
+      "featured": false,
+      "order": 7,
+      "createdAt": "2025-06-01T09:00:00.000Z",
+      "updatedAt": "2025-08-07T07:05:17.000Z"
+    },
+    {
+      "id": "p-shudu",
+      "title": "数独游戏",
+      "summary": "Vue 3 + Vite 实现的数独游戏：回溯算法生成唯一解，支持笔记、撤销、提示与计时。",
+      "description": "## 为什么做\n\n想用一个小而完整的项目练习 Vue 3 的状态管理与算法：数独的规则简单，但生成唯一解、冲突检测、笔记和撤销都需要仔细处理。\n\n## 做了什么\n\n- **谜题生成**：回溯算法生成唯一解数独，提供简单（40 空）、中等（50 空）、困难（60 空）三档难度。\n- **游戏辅助**：实时冲突检测与高亮、自动求解、多步撤销、擦除模式、候选笔记与智能提示。\n- **体验**：实时计时、状态提示、数字高亮与响应式布局。\n\n## 技术栈\n\nVue 3 · Vite · JavaScript",
+      "highlights": [
+        "回溯算法生成唯一解谜题",
+        "三档难度与实时冲突检测",
+        "笔记、撤销、擦除、提示与自动求解",
+        "响应式布局与实时计时"
+      ],
+      "tags": [
+        "Vue 3",
+        "游戏",
+        "算法"
+      ],
+      "status": "已上线",
+      "year": "2025",
+      "role": "开发",
+      "link": "",
+      "repo": "https://github.com/1404413577/shudu",
+      "cover": "signal",
+      "featured": false,
+      "order": 8,
+      "createdAt": "2025-05-15T09:00:00.000Z",
+      "updatedAt": "2025-08-07T06:59:56.000Z"
     }
   ],
   "notes": [
