@@ -4,6 +4,7 @@ import { useSiteStore } from '@/stores/site'
 import ParticleField from '@/components/ParticleField.vue'
 import AppIcon from '@/components/AppIcon.vue'
 import { coreCapabilities, stackGroups, stackTechCount } from '@/config/stack'
+import TechMarquee from '@/components/TechMarquee.vue'
 
 const store = useSiteStore()
 
@@ -54,6 +55,11 @@ const stack = [
 
 const projectCount = computed(() => store.sortedProjects.length)
 const liveCount = computed(() => store.sortedProjects.filter((project) => project.status === '已上线').length)
+
+const allTechItems = [...new Set(stackGroups.flatMap((group) => group.items))]
+const marqueeSplit = Math.ceil(allTechItems.length / 2)
+const marqueeRowOne = allTechItems.slice(0, marqueeSplit)
+const marqueeRowTwo = allTechItems.slice(marqueeSplit)
 </script>
 
 <template>
@@ -218,7 +224,7 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
     </section>
 
     <section id="stack" class="section stack-section">
-      <div class="container">
+      <div class="container stack-shell">
         <div class="section-head" v-reveal>
           <div class="section-head-copy">
             <span class="eyebrow">STACK / 技术栈与核心能力</span>
@@ -252,12 +258,18 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
           </div>
         </div>
 
+        <div class="stack-marquee-wrap" v-reveal>
+          <TechMarquee :items="marqueeRowOne" :speed="38" />
+          <TechMarquee :items="marqueeRowTwo" reverse :speed="46" />
+        </div>
+
         <div class="stack-grid">
           <article
             v-for="(group, index) in stackGroups"
             :key="group.id"
-            class="stack-card glass"
+            class="stack-card glass holo"
             v-reveal="index * 60"
+            v-spotlight="{ tilt: 3 }"
           >
             <div class="stack-card-head">
               <span class="stack-index">{{ group.index }}</span>
@@ -281,7 +293,7 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
           </article>
         </div>
 
-        <div class="capability-panel glass" v-reveal>
+        <div class="capability-panel glass holo" v-reveal>
           <div class="capability-head">
             <span class="eyebrow">CORE / 核心能力</span>
             <h3 class="capability-title display">从页面到端侧，<em>一条完整的能力链。</em></h3>
@@ -290,7 +302,8 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
             <article
               v-for="(capability, index) in coreCapabilities"
               :key="capability.title"
-              class="capability-item"
+              class="capability-item holo"
+              v-spotlight="{ tilt: 2 }"
             >
               <span class="capability-num">{{ String(index + 1).padStart(2, '0') }}</span>
               <div class="capability-body">
@@ -717,6 +730,52 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
   padding-bottom: clamp(2rem, 4vw, 3rem);
 }
 
+.stack-shell {
+  --ink: #f2f6ff;
+  --ink-2: #c3cde8;
+  --muted: #93a2c7;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --accent: #2ee6c8;
+  --accent-2: #7c96ff;
+  --accent-3: #c39bff;
+  --accent-soft: #0d2f2b;
+  --shadow-md: 0 24px 60px -28px rgba(0, 0, 0, 0.65);
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 40px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(46, 230, 200, 0.16), transparent 38%),
+    radial-gradient(circle at 90% 88%, rgba(124, 150, 255, 0.22), transparent 44%),
+    linear-gradient(135deg, rgba(7, 11, 24, 0.97), rgba(12, 18, 42, 0.95));
+  box-shadow: 0 44px 110px -44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stack-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.stack-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
 .stack-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -759,6 +818,18 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
   letter-spacing: 0.04em;
 }
 
+.stack-marquee-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1.1rem;
+  padding: 0.45rem 0.35rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--glass) 72%, transparent);
+  overflow: hidden;
+}
+
 .stack-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -766,6 +837,7 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
 }
 
 .stack-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -773,13 +845,43 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
   min-width: 0;
   padding: 1.5rem;
   border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.stack-card::before,
+.capability-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    color-mix(in srgb, var(--accent-2) 10%, transparent) 40%,
+    transparent 70%
+  );
+  opacity: var(--spot, 0);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.stack-card > *,
+.capability-item > * {
+  position: relative;
+  z-index: 1;
 }
 
 .stack-card:hover {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
-  box-shadow: var(--shadow-md);
+  --lift: -5px;
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--glass-border));
+  box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 30px 70px -30px color-mix(in srgb, var(--accent-2) 55%, transparent);
 }
 
 .stack-card-head {
@@ -915,6 +1017,7 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
 }
 
 .capability-item {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 0.9rem;
@@ -922,12 +1025,16 @@ const liveCount = computed(() => store.sortedProjects.filter((project) => projec
   border: 1px solid var(--glass-border);
   border-radius: 22px;
   background: var(--glass);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+  isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .capability-item:hover {
-  transform: translateY(-3px);
+  --lift: -3px;
   border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  box-shadow: 0 20px 50px -28px color-mix(in srgb, var(--accent-2) 55%, transparent);
 }
 
 .capability-num {

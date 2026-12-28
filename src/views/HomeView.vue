@@ -7,6 +7,7 @@ import ProjectCard from '@/components/ProjectCard.vue'
 import ParticleField from '@/components/ParticleField.vue'
 import AppIcon from '@/components/AppIcon.vue'
 import { stackGroups, stackTechCount } from '@/config/stack'
+import TechMarquee from '@/components/TechMarquee.vue'
 
 const store = useSiteStore()
 
@@ -39,6 +40,7 @@ const stats = computed(() => [
 ])
 
 const marqueeWords = ['DESIGN', 'CODE', 'WRITE', 'BUILD', 'THINK', 'SHARE', 'REPEAT']
+const heroTechItems = [...new Set(stackGroups.flatMap((group) => group.items))]
 
 function projectIndex(id: string): number {
   return Math.max(1, store.sortedProjects.findIndex((item) => item.id === id) + 1)
@@ -48,6 +50,7 @@ function projectIndex(id: string): number {
 <template>
   <div class="home">
     <section class="hero">
+      <span class="hero-halo" aria-hidden="true"></span>
       <div class="hero-particles">
         <ParticleField :density="72" :link-distance="128" />
       </div>
@@ -104,11 +107,15 @@ function projectIndex(id: string): number {
             </div>
           </div>
 
-          <figure class="hero-card glass" v-reveal="140">
+          <figure class="hero-card glass holo" v-reveal="140" v-spotlight="{ tilt: 3 }">
+            <span class="hero-orbit-ring ring-1" aria-hidden="true"></span>
+            <span class="hero-orbit-ring ring-2" aria-hidden="true"></span>
             <div class="hero-card-glow" aria-hidden="true"></div>
             <div class="hero-card-cover">
               <span class="hero-card-star" aria-hidden="true">✳</span>
               <span class="hero-card-label">PERSONAL SPACE</span>
+              <span class="hero-orb" aria-hidden="true"></span>
+              <span class="hero-card-scan" aria-hidden="true"></span>
             </div>
             <div class="hero-card-body">
               <div class="hero-avatar">
@@ -138,8 +145,10 @@ function projectIndex(id: string): number {
               <span>LOCAL FIRST</span>
             </figcaption>
 
-            <span class="float-chip chip-a" aria-hidden="true">✦ 玻璃质感</span>
-            <span class="float-chip chip-b" aria-hidden="true">◍ 粒子动效</span>
+            <span class="float-chip chip-a" aria-hidden="true">✦ Vue 3</span>
+            <span class="float-chip chip-b" aria-hidden="true">◍ IndexedDB</span>
+            <span class="float-chip chip-c" aria-hidden="true">⚡ TypeScript</span>
+            <span class="float-chip chip-d" aria-hidden="true">◈ Docker</span>
           </figure>
         </div>
       </div>
@@ -153,6 +162,10 @@ function projectIndex(id: string): number {
             </span>
           </template>
         </div>
+      </div>
+
+      <div class="hero-tech-marquee" aria-hidden="true">
+        <TechMarquee :items="heroTechItems" :speed="52" />
       </div>
     </section>
 
@@ -229,7 +242,7 @@ function projectIndex(id: string): number {
 
     <section class="section stack-teaser-section">
       <div class="container">
-        <div class="stack-teaser glass" v-reveal>
+        <div class="stack-teaser glass holo" v-reveal v-spotlight="{ tilt: 2 }">
           <div class="stack-teaser-copy">
             <span class="eyebrow">STACK / 技术栈与核心能力</span>
             <h2 class="section-title">把想法落地，<em>靠的是这些。</em></h2>
@@ -368,6 +381,32 @@ function projectIndex(id: string): number {
   -webkit-mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
 }
 
+.hero-halo {
+  position: absolute;
+  top: 12%;
+  right: 2%;
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 30deg,
+    color-mix(in srgb, var(--accent) 55%, transparent) 80deg,
+    transparent 130deg,
+    color-mix(in srgb, var(--accent-2) 55%, transparent) 190deg,
+    transparent 240deg,
+    color-mix(in srgb, var(--accent-3) 55%, transparent) 300deg,
+    transparent 350deg
+  );
+  filter: blur(72px);
+  opacity: 0.38;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, transparent 34%, black 56%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle, transparent 34%, black 56%, transparent 78%);
+  animation: spin-slow 34s linear infinite;
+  will-change: transform;
+}
+
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -444,13 +483,16 @@ function projectIndex(id: string): number {
 
 .hero-name {
   display: inline-block;
-  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 52%, var(--accent-3) 100%);
+  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 38%, var(--accent-3) 62%, var(--accent) 100%);
+  background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   overflow-wrap: anywhere;
   padding-bottom: 0.08em;
+  animation: gradient-shift 8s ease infinite;
+  filter: drop-shadow(0 14px 34px color-mix(in srgb, var(--accent-2) 38%, transparent));
 }
 
 .hero-role {
@@ -535,7 +577,60 @@ function projectIndex(id: string): number {
   margin: 0;
   padding: 0.85rem 0.85rem 1.1rem;
   border-radius: 34px;
+  isolation: isolate;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
   animation: float-slow 7s ease-in-out infinite;
+  box-shadow: var(--shadow-md), 0 0 90px -34px color-mix(in srgb, var(--accent-2) 70%, transparent);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+
+.hero-orbit-ring {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-1 {
+  inset: -34px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 52%, transparent);
+  animation: spin-slow 26s linear infinite;
+}
+
+.ring-2 {
+  inset: -68px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent);
+  animation: spin-slow 40s linear infinite reverse;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    color-mix(in srgb, var(--accent-2) 12%, transparent) 38%,
+    transparent 68%
+  );
+  opacity: var(--spot, 0);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.hero-card > *:not(.hero-card-glow):not(.float-chip):not(.hero-orbit-ring) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 40px 100px -36px color-mix(in srgb, var(--accent-2) 65%, transparent);
 }
 
 .hero-card-glow {
@@ -557,9 +652,68 @@ function projectIndex(id: string): number {
   height: 118px;
   padding: 1rem 1.2rem;
   border-radius: 24px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 38%, var(--accent-3) 68%, var(--accent) 100%);
+  background-size: 220% 220%;
   color: #fff;
   overflow: hidden;
+  animation: gradient-shift 9s ease infinite;
+}
+
+.hero-card-scan {
+  position: absolute;
+  top: -20%;
+  left: -45%;
+  width: 34%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-18deg);
+  animation: hero-scan 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  top: 50%;
+  right: 32%;
+  width: 82px;
+  height: 82px;
+  margin-top: -41px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), transparent 28%),
+    radial-gradient(circle at 68% 72%, color-mix(in srgb, var(--lime) 88%, transparent), transparent 56%),
+    conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  box-shadow: 0 0 44px color-mix(in srgb, var(--accent-2) 70%, transparent),
+    inset -10px -12px 24px rgba(0, 0, 0, 0.18), inset 8px 8px 18px rgba(255, 255, 255, 0.35);
+  animation: orb-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-orb::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  animation: spin-slow 14s linear infinite;
+}
+
+.hero-orb::after {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
 }
 
 .hero-card-cover::after {
@@ -715,6 +869,7 @@ function projectIndex(id: string): number {
 
 .float-chip {
   position: absolute;
+  z-index: 3;
   padding: 0.42rem 0.8rem;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
@@ -730,15 +885,27 @@ function projectIndex(id: string): number {
 }
 
 .chip-a {
-  top: 86px;
-  right: -18px;
+  top: 64px;
+  right: -64px;
   animation: float-slow 5.5s ease-in-out infinite;
 }
 
 .chip-b {
-  bottom: 84px;
-  left: -22px;
+  bottom: 64px;
+  left: -96px;
   animation: float-slow 6.5s ease-in-out infinite reverse;
+}
+
+.chip-c {
+  top: -22px;
+  left: 12%;
+  animation: float-slow 6s ease-in-out infinite 0.8s;
+}
+
+.chip-d {
+  right: 12%;
+  bottom: -22px;
+  animation: float-slow 7s ease-in-out infinite reverse 0.4s;
 }
 
 /* Marquee */
@@ -776,6 +943,14 @@ function projectIndex(id: string): number {
 .marquee-star {
   color: var(--accent);
   font-size: 0.85rem;
+}
+
+.hero-tech-marquee {
+  position: relative;
+  z-index: 1;
+  padding: 0.35rem 0 0.55rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--glass) 55%, transparent);
 }
 
 @keyframes marquee {
@@ -884,12 +1059,66 @@ function projectIndex(id: string): number {
 }
 
 .stack-teaser {
+  --ink: #f2f6ff;
+  --ink-2: #c3cde8;
+  --muted: #93a2c7;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --accent: #2ee6c8;
+  --accent-2: #7c96ff;
+  --accent-3: #c39bff;
+  --accent-soft: #0d2f2b;
+  --shadow-md: 0 24px 60px -28px rgba(0, 0, 0, 0.65);
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(1.8rem, 4vw, 3.5rem);
   align-items: center;
   padding: clamp(1.6rem, 4vw, 3rem);
   border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(46, 230, 200, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(124, 150, 255, 0.24), transparent 48%),
+    linear-gradient(135deg, rgba(7, 11, 24, 0.96), rgba(12, 18, 42, 0.94));
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 40px 100px -42px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+
+.stack-teaser::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    color-mix(in srgb, var(--accent-2) 10%, transparent) 40%,
+    transparent 70%
+  );
+  opacity: var(--spot, 0);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.stack-teaser > * {
+  position: relative;
+  z-index: 1;
+}
+
+.stack-teaser:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 40px 90px -36px color-mix(in srgb, var(--accent-2) 60%, transparent);
 }
 
 .stack-teaser-copy {
@@ -1182,6 +1411,32 @@ function projectIndex(id: string): number {
   text-align: right;
 }
 
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes hero-scan {
+  0%,
+  55% {
+    left: -45%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@media (max-width: 1120px) {
+  .float-chip {
+    display: none;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1212,6 +1467,14 @@ function projectIndex(id: string): number {
 @media (max-width: 680px) {
   .hero-top {
     justify-content: flex-start;
+  }
+
+  .hero-card-label {
+    display: none;
+  }
+
+  .hero-orb {
+    right: 18%;
   }
 
   .hero-issue {

@@ -3,6 +3,7 @@ import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSiteStore } from '@/stores/site'
 import AuroraBackground from '@/components/AuroraBackground.vue'
+import ScrollProgress from '@/components/ScrollProgress.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import ContactCta from '@/components/ContactCta.vue'
@@ -33,6 +34,7 @@ watchEffect(() => {
 <template>
   <div class="app-shell">
     <AuroraBackground />
+    <ScrollProgress v-if="!isStudio" />
 
     <template v-if="!store.fatalError">
       <SiteHeader v-if="!isStudio" />

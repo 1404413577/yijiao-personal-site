@@ -23,7 +23,7 @@ const statusClass = computed(() => {
 </script>
 
 <template>
-  <article class="project-card glass" :class="`size-${size}`">
+  <article class="project-card glass holo" :class="`size-${size}`" v-spotlight="{ tilt: 4 }">
     <div class="project-cover">
       <CoverArt :cover="project.cover" :index="index" :title="project.title" />
     </div>
@@ -77,13 +77,42 @@ const statusClass = computed(() => {
   padding: 0.75rem 0.75rem 1.35rem;
   border-radius: 30px;
   color: var(--ink);
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  overflow: hidden;
+  isolation: isolate;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 24%, transparent),
+    color-mix(in srgb, var(--accent-2) 10%, transparent) 38%,
+    transparent 68%
+  );
+  opacity: var(--spot, 0);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
-  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --lift: -6px;
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--glass-border));
+  box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 34px 80px -32px color-mix(in srgb, var(--accent-2) 60%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .project-cover {

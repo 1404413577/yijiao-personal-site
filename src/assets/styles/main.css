@@ -209,6 +209,48 @@ html[data-theme='dark'] .card {
   box-shadow: var(--shadow-sm);
 }
 
+@property --holo-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.holo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--holo-angle),
+    transparent 0deg 38deg,
+    color-mix(in srgb, var(--accent) 88%, transparent) 86deg,
+    color-mix(in srgb, var(--accent-2) 88%, transparent) 142deg,
+    transparent 198deg,
+    color-mix(in srgb, var(--accent-3) 88%, transparent) 276deg,
+    transparent 338deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  pointer-events: none;
+  animation: holo-spin 7s linear infinite;
+  transition: opacity 0.35s ease;
+}
+
+.holo:hover::after {
+  opacity: 1;
+}
+
+@keyframes holo-spin {
+  to {
+    --holo-angle: 360deg;
+  }
+}
+
 /* ---------- Typography ---------- */
 .display {
   font-family: var(--font-display);
@@ -221,11 +263,13 @@ html[data-theme='dark'] .card {
 .display em,
 .gradient-text {
   font-style: normal;
-  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 52%, var(--accent-3) 100%);
+  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 38%, var(--accent-3) 62%, var(--accent) 100%);
+  background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  animation: gradient-shift 9s ease infinite;
 }
 
 .mono {
@@ -314,9 +358,25 @@ html[data-theme='dark'] .card {
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, #0a6b62), var(--accent-2));
   color: var(--btn-primary-ink);
   box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--accent-2) 75%, transparent);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(130%);
 }
 
 .btn-primary:hover {
@@ -522,11 +582,13 @@ html[data-theme='dark'] .card {
 
 .section-title em {
   font-style: normal;
-  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 52%, var(--accent-3) 100%);
+  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 38%, var(--accent-3) 62%, var(--accent) 100%);
+  background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  animation: gradient-shift 9s ease infinite;
 }
 
 .section-desc {
@@ -903,12 +965,14 @@ html[data-theme='dark'] .select {
 
 .page-enter-from {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(16px) scale(0.985);
+  filter: blur(8px);
 }
 
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-8px) scale(0.992);
+  filter: blur(4px);
 }
 
 .fade-enter-active,
@@ -921,13 +985,25 @@ html[data-theme='dark'] .select {
   opacity: 0;
 }
 
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 @keyframes float-slow {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    translate: 0 0;
+    scale: 1;
   }
   50% {
-    transform: translate3d(0, -18px, 0) scale(1.03);
+    translate: 0 -18px;
+    scale: 1.03;
   }
 }
 
