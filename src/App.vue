@@ -15,6 +15,7 @@ const store = useSiteStore()
 const route = useRoute()
 
 const isStudio = computed(() => route.meta.chrome === false)
+const showOnboarding = computed(() => store.showOnboarding && route.name === 'home')
 
 function reloadPage(): void {
   window.location.reload()
@@ -50,7 +51,7 @@ watchEffect(() => {
         <SiteFooter />
       </template>
 
-      <OnboardingModal v-if="store.showOnboarding" />
+      <OnboardingModal v-if="showOnboarding" />
     </template>
 
     <div v-else class="fatal-screen">
