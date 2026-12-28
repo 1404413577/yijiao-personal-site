@@ -6,6 +6,7 @@ import { readingMinutes } from '@/utils/markdown'
 import ProjectCard from '@/components/ProjectCard.vue'
 import ParticleField from '@/components/ParticleField.vue'
 import AppIcon from '@/components/AppIcon.vue'
+import { stackGroups, stackTechCount } from '@/config/stack'
 
 const store = useSiteStore()
 
@@ -222,6 +223,46 @@ function projectIndex(id: string): number {
             <AppIcon name="plus" :size="14" />
             添加作品
           </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack-teaser-section">
+      <div class="container">
+        <div class="stack-teaser glass" v-reveal>
+          <div class="stack-teaser-copy">
+            <span class="eyebrow">STACK / 技术栈与核心能力</span>
+            <h2 class="section-title">把想法落地，<em>靠的是这些。</em></h2>
+            <p class="section-desc">
+              从 8 个作品里整理出的技术地图：Vue 3 / React / TypeScript、IndexedDB / SQLite、Gemini / Ollama / 端侧 AI、ECharts / Chart.js，以及 Docker 与 GitHub Pages 的交付链路。
+            </p>
+            <div class="stack-teaser-stats">
+              <span><strong>{{ stackGroups.length }}</strong> 个技术域</span>
+              <span><strong>{{ stackTechCount }}</strong> 个技术关键词</span>
+              <span><strong>{{ store.sortedProjects.length }}</strong> 个作品</span>
+            </div>
+            <div class="stack-teaser-actions">
+              <RouterLink to="/about#stack" class="btn btn-primary">
+                查看完整技术栈
+                <AppIcon name="arrow-right" :size="14" />
+              </RouterLink>
+              <RouterLink to="/work" class="link-arrow">
+                全部作品
+                <AppIcon name="arrow-right" :size="14" />
+              </RouterLink>
+            </div>
+          </div>
+
+          <div class="stack-teaser-groups">
+            <div v-for="group in stackGroups" :key="group.id" class="stack-teaser-group">
+              <span class="stack-teaser-index">{{ group.index }}</span>
+              <div class="stack-teaser-group-body">
+                <strong>{{ group.title }}</strong>
+                <span>{{ group.items.slice(0, 4).join(' · ') }}</span>
+              </div>
+              <span class="stack-teaser-icon"><AppIcon :name="group.icon" :size="15" /></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -837,6 +878,142 @@ function projectIndex(id: string): number {
   gap: 1.25rem;
 }
 
+/* Stack teaser */
+.stack-teaser-section {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.stack-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border-radius: 34px;
+}
+
+.stack-teaser-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.stack-teaser-copy .section-desc {
+  max-width: 52ch;
+}
+
+.stack-teaser-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stack-teaser-stats span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.stack-teaser-stats strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.stack-teaser-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.stack-teaser-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.stack-teaser-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stack-teaser-group:hover {
+  transform: translateX(4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+}
+
+.stack-teaser-index {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.stack-teaser-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.stack-teaser-group-body strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.stack-teaser-group-body span {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stack-teaser-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: var(--glass);
+  color: var(--accent);
+}
+
 /* Notes */
 .notes-layout {
   display: grid;
@@ -1026,7 +1203,8 @@ function projectIndex(id: string): number {
     position: static;
   }
 
-  .work-showcase {
+  .work-showcase,
+  .stack-teaser {
     grid-template-columns: 1fr;
   }
 }

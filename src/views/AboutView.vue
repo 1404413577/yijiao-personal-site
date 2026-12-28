@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useSiteStore } from '@/stores/site'
 import ParticleField from '@/components/ParticleField.vue'
 import AppIcon from '@/components/AppIcon.vue'
+import { coreCapabilities, stackGroups, stackTechCount } from '@/config/stack'
 
 const store = useSiteStore()
 
@@ -38,7 +39,21 @@ const siteSteps = [
   },
 ]
 
-const stack = ['Vue 3', 'Vite', 'TypeScript', 'IndexedDB', 'Pinia', 'Vue Router', 'marked', 'Docker', 'Nginx']
+const stack = [
+  'Vue 3',
+  'Vite',
+  'TypeScript',
+  'IndexedDB',
+  'Pinia',
+  'Vue Router',
+  'marked',
+  'Docker',
+  'Nginx',
+  'GitHub Pages',
+]
+
+const projectCount = computed(() => store.sortedProjects.length)
+const liveCount = computed(() => store.sortedProjects.filter((project) => project.status === '已上线').length)
 </script>
 
 <template>
@@ -198,6 +213,98 @@ const stack = ['Vue 3', 'Vite', 'TypeScript', 'IndexedDB', 'Pinia', 'Vue Router'
               <li v-for="item in group.items" :key="item">{{ item }}</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section stack-section">
+      <div class="container">
+        <div class="section-head" v-reveal>
+          <div class="section-head-copy">
+            <span class="eyebrow">STACK / 技术栈与核心能力</span>
+            <h2 class="section-title">这些项目，<em>是用什么做出来的。</em></h2>
+            <p class="section-desc">
+              把 8 个作品里的技术选择与核心能力整理成一张地图：从浏览器里的数据库，到端侧 AI、可视化与 Docker 部署。
+            </p>
+          </div>
+          <RouterLink to="/work" class="link-arrow">
+            去看作品
+            <AppIcon name="arrow-right" :size="14" />
+          </RouterLink>
+        </div>
+
+        <div class="stack-stats glass" v-reveal>
+          <div class="stack-stat">
+            <strong>{{ projectCount }}</strong>
+            <span>个项目</span>
+          </div>
+          <div class="stack-stat">
+            <strong>{{ liveCount }}</strong>
+            <span>个已上线</span>
+          </div>
+          <div class="stack-stat">
+            <strong>{{ stackGroups.length }}</strong>
+            <span>个技术域</span>
+          </div>
+          <div class="stack-stat">
+            <strong>{{ stackTechCount }}</strong>
+            <span>个技术关键词</span>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <article
+            v-for="(group, index) in stackGroups"
+            :key="group.id"
+            class="stack-card glass"
+            v-reveal="index * 60"
+          >
+            <div class="stack-card-head">
+              <span class="stack-index">{{ group.index }}</span>
+              <span class="stack-icon"><AppIcon :name="group.icon" :size="16" /></span>
+              <span class="stack-en">{{ group.en }}</span>
+            </div>
+            <h3>{{ group.title }}</h3>
+            <p class="stack-summary">{{ group.summary }}</p>
+            <ul class="stack-items">
+              <li v-for="item in group.items" :key="item">{{ item }}</li>
+            </ul>
+            <div class="stack-projects" :title="group.projects.join('、')">
+              <span class="stack-projects-label">用于</span>
+              <span v-for="project in group.projects.slice(0, 4)" :key="project" class="stack-project">
+                {{ project }}
+              </span>
+              <span v-if="group.projects.length > 4" class="stack-project-more">
+                +{{ group.projects.length - 4 }}
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <div class="capability-panel glass" v-reveal>
+          <div class="capability-head">
+            <span class="eyebrow">CORE / 核心能力</span>
+            <h3 class="capability-title display">从页面到端侧，<em>一条完整的能力链。</em></h3>
+          </div>
+          <div class="capability-grid">
+            <article
+              v-for="(capability, index) in coreCapabilities"
+              :key="capability.title"
+              class="capability-item"
+            >
+              <span class="capability-num">{{ String(index + 1).padStart(2, '0') }}</span>
+              <div class="capability-body">
+                <div class="capability-title-row">
+                  <h4>{{ capability.title }}</h4>
+                  <span>{{ capability.en }}</span>
+                </div>
+                <p>{{ capability.description }}</p>
+                <div class="capability-projects">
+                  <span v-for="project in capability.projects" :key="project">{{ project }}</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -605,6 +712,288 @@ const stack = ['Vue 3', 'Vite', 'TypeScript', 'IndexedDB', 'Pinia', 'Vue Router'
   font-weight: 600;
 }
 
+/* Stack */
+.stack-section {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.stack-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding: 0.65rem;
+  border-radius: 26px;
+}
+
+.stack-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--glass);
+  text-align: center;
+}
+
+.stack-stat strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stack-stat span {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.stack-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border-radius: 26px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.stack-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  box-shadow: var(--shadow-md);
+}
+
+.stack-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.stack-index {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.stack-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--glass-border);
+  border-radius: 11px;
+  background: var(--glass);
+  color: var(--accent);
+}
+
+.stack-en {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+
+.stack-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.stack-summary {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.stack-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.stack-items li {
+  padding: 0.28rem 0.62rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.stack-projects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+
+.stack-projects-label {
+  margin-right: 0.15rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.stack-project,
+.stack-project-more {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.stack-project-more {
+  color: var(--accent);
+}
+
+.capability-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-top: 1.1rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: 32px;
+}
+
+.capability-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.capability-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.3;
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.capability-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.capability-item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+}
+
+.capability-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.capability-body {
+  min-width: 0;
+}
+
+.capability-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.capability-title-row h4 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.capability-title-row span {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.capability-body p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+.capability-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.65rem;
+}
+
+.capability-projects span {
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
 /* Site section */
 .site-section {
   padding-bottom: clamp(2rem, 5vw, 4rem);
@@ -735,8 +1124,14 @@ const stack = ['Vue 3', 'Vite', 'TypeScript', 'IndexedDB', 'Pinia', 'Vue Router'
   }
 
   .skills-grid,
+  .stack-grid,
+  .capability-grid,
   .site-steps {
     grid-template-columns: 1fr;
+  }
+
+  .stack-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

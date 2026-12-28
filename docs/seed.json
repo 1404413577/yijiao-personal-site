@@ -42,27 +42,36 @@
     ],
     "skills": [
       {
-        "group": "设计",
-        "items": [
-          "视觉设计",
-          "交互设计",
-          "品牌表达"
-        ]
-      },
-      {
-        "group": "开发",
+        "group": "前端与交互",
         "items": [
           "Vue 3",
+          "React",
           "TypeScript",
-          "CSS 架构"
+          "Vite",
+          "Pinia",
+          "Element Plus"
         ]
       },
       {
-        "group": "其他",
+        "group": "本地优先与 AI",
         "items": [
-          "写作",
-          "摄影",
-          "整理癖"
+          "IndexedDB",
+          "Dexie",
+          "SQLite",
+          "Gemini API",
+          "Ollama",
+          "WebLLM"
+        ]
+      },
+      {
+        "group": "工程与可视化",
+        "items": [
+          "Docker",
+          "Nginx",
+          "GitHub Actions",
+          "GitHub Pages",
+          "ECharts",
+          "Chart.js"
         ]
       }
     ],
