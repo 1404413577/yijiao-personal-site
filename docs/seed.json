@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T17:20:20.965Z",
+  "generatedAt": "2026-12-28T17:43:31.555Z",
   "profile": {
     "siteName": "一角",
     "name": "",
@@ -257,13 +257,13 @@
     {
       "id": "p-quiz-system",
       "title": "智能测验系统",
-      "summary": "基于 Vue 3 + TypeScript 的智能出题与测验系统，支持 Gemini / Ollama 与多题型。",
-      "description": "## 为什么做\n\n想把「出题」这件事自动化：老师或自学者导入资料，选择题型，由 AI 生成测验，再在浏览器里完成答题与批改。\n\n## 做了什么\n\n- **多 AI 服务**：集成 Gemini API 与本地 Ollama 模型，通过环境变量切换配置。\n- **文件导入**：支持 `.txt`、`.docx`、`.md` 资料导入。\n- **多种题型**：单选、多选、判断、填空、简答。\n- **响应式界面**：基于 Vue 3 Composition API 与 TypeScript，适配桌面与移动端。\n\n## 技术栈\n\nVue 3 · TypeScript · Vite · Gemini API · Ollama",
+      "summary": "基于 Vue 3 + TypeScript 的智能测验系统：内置 8 大主题题库，支持 Gemini / Ollama AI 出题、文件导入与自动评分解析。",
+      "description": "## 为什么做\n\n想把「出题」这件事自动化：既可以打开网页直接用内置题库测验，也可以输入主题或导入资料，让 AI 生成题目，再在浏览器里完成答题、评分与复盘。\n\n## 做了什么\n\n- **内置题库**：8 大主题、60+ 道精选题目，无需配置即可生成测验。\n- **AI 出题**：支持 Google Gemini API 与本地 Ollama，按题型与数量生成结构化题目。\n- **文件导入**：支持 `.txt`、`.md`、`.docx` 资料导入，解析后可编辑再出题。\n- **自动评分与解析**：单选、多选、判断、填空自动评分，解答题展示参考答案。\n- **本地持久化**：测验、成绩与答题进度保存在浏览器 localStorage，刷新可继续作答。\n- **现代界面**：极光渐变、毛玻璃卡片与响应式布局，已部署到 GitHub Pages。\n\n## 技术栈\n\nVue 3 · TypeScript · Vite · Pinia · Vue Router · Gemini API · Ollama · mammoth",
       "highlights": [
-        "Gemini 与本地 Ollama 双 AI 后端",
-        "支持 txt / docx / md 文件导入",
-        "单选、多选、判断、填空、简答五种题型",
-        "Vue 3 + TypeScript 响应式界面"
+        "内置 8 大主题、60+ 道精选题目，开箱即用",
+        "Gemini 与本地 Ollama 双 AI 出题，支持文件导入",
+        "单选、多选、判断、填空、解答五种题型，自动评分与逐题解析",
+        "测验、成绩与答题进度本地保存，已部署 GitHub Pages"
       ],
       "tags": [
         "Vue 3",
@@ -274,13 +274,13 @@
       "status": "已上线",
       "year": "2025",
       "role": "开发",
-      "link": "",
+      "link": "https://1404413577.github.io/quiz-system/",
       "repo": "https://github.com/1404413577/quiz-system",
       "cover": "sun",
       "featured": false,
       "order": 7,
       "createdAt": "2025-06-01T09:00:00.000Z",
-      "updatedAt": "2025-08-07T07:05:17.000Z"
+      "updatedAt": "2026-12-28T17:43:31.554Z"
     },
     {
       "id": "p-shudu",
