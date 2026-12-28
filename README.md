@@ -90,13 +90,18 @@ IndexedDB 是按浏览器隔离的。你在自己电脑上编辑的内容，别�
 2. **Source** 选择 `Deploy from a branch`，分支选 `main`，目录选 `/docs`，保存。
 3. 等待一两分钟后访问 `https://<你的用户名>.github.io/<仓库名>/`。
 
-`docs/` 使用 `--base=/<仓库名>/` 构建，并附带 `404.html` 作为 SPA 回退，因此直接访问 `/work`、`/notes/xxx` 等深链接也能正常打开。
+`docs/` 使用 `--base=/<仓库名>/` 构建，并附带 `404.html` 作为 SPA 回退；同时会根据 `public/seed.json` 预生成 `/work`、`/notes`、`/about`、`/studio` 以及每个作品 / 已发布手记的静态入口，因此直接访问这些深链接也会返回 200。
 
 更新 GitHub Pages 内容：
 
 ```bash
-npm run build -- --base=/<仓库名>/ --outDir docs
-cp docs/index.html docs/404.html
+npm run build:pages
+```
+
+如果仓库名不是 `yijiao-personal-site`，用环境变量指定 base 路径：
+
+```bash
+PAGES_BASE=/<仓库名>/ npm run build:pages
 ```
 
 然后提交并推送 `docs/` 目录即可。
