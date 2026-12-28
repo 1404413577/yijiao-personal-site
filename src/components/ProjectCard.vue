@@ -23,7 +23,7 @@ const statusClass = computed(() => {
 </script>
 
 <template>
-  <RouterLink :to="`/work/${project.id}`" class="project-card glass" :class="`size-${size}`">
+  <article class="project-card glass" :class="`size-${size}`">
     <div class="project-cover">
       <CoverArt :cover="project.cover" :index="index" :title="project.title" />
     </div>
@@ -46,17 +46,30 @@ const statusClass = computed(() => {
         <div class="project-tags">
           <span v-for="tag in project.tags.slice(0, 3)" :key="tag" class="tag">{{ tag }}</span>
         </div>
-        <span class="project-more">
-          查看项目
-          <AppIcon name="arrow-right" :size="14" />
-        </span>
+        <div class="project-actions">
+          <RouterLink :to="`/work/${project.id}`" class="project-more stretched-link">
+            查看项目
+            <AppIcon name="arrow-right" :size="14" />
+          </RouterLink>
+          <a
+            v-if="project.link"
+            :href="project.link"
+            class="project-visit"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            访问项目
+            <AppIcon name="arrow-up-right" :size="13" />
+          </a>
+        </div>
       </div>
     </div>
-  </RouterLink>
+  </article>
 </template>
 
 <style scoped>
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -209,6 +222,13 @@ const statusClass = computed(() => {
   min-width: 0;
 }
 
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: none;
+}
+
 .project-more {
   display: inline-flex;
   align-items: center;
@@ -218,12 +238,47 @@ const statusClass = computed(() => {
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 700;
+  text-decoration: none;
   transition: color 0.25s ease, gap 0.25s ease;
 }
 
 .project-card:hover .project-more {
   color: var(--accent);
   gap: 0.55rem;
+}
+
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.project-visit {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.68rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.project-visit:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 /* compact horizontal variant */
@@ -254,6 +309,10 @@ const statusClass = computed(() => {
 
 .size-compact .project-foot {
   padding-top: 1rem;
+}
+
+.size-compact .project-more {
+  display: none;
 }
 
 .size-compact .project-tags .tag:nth-child(n + 3) {
