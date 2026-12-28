@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T17:43:31.555Z",
+  "generatedAt": "2026-12-28T18:43:19.596Z",
   "profile": {
     "siteName": "一角",
     "name": "",
@@ -229,13 +229,13 @@
     {
       "id": "p-personality-center",
       "title": "性格测试中心",
-      "summary": "多维度性格测评应用：MBTI、大五人格、DISC、九型人格、EQ、霍兰德与学习风格，结果可视化。",
-      "description": "## 为什么做\n\n市面上的性格测试大多分散在不同网站，做完一次就找不到结果。这个项目把常见的性格与心理测评集中到一个应用里，统一记录历史结果，并用图表呈现差异。\n\n## 做了什么\n\n- **多种测评**：MBTI、大五人格（Big Five）、DISC、九型人格、EQ、霍兰德职业兴趣、学习风格与心理韧性等。\n- **测试流程**：测试介绍、答题、结果解读与历史记录，支持激活码访问。\n- **结果可视化**：使用 Chart.js 展示维度得分与类型分布。\n- **体验**：Vue 3 + Element Plus，粒子背景与响应式布局，支持中英文文案。\n- **部署**：GitHub Actions 自动构建并发布到 GitHub Pages。\n\n## 技术栈\n\nVue 3 · Vue Router · Element Plus · Chart.js · vue-i18n · Vite",
+      "summary": "9 项经典性格与心理测评：MBTI、大五人格、DISC、九型人格、霍兰德、EQ、学习风格、心理韧性与性取向光谱，即时报告与历史趋势。",
+      "description": "## 为什么做\n\n市面上的性格测试大多分散在不同网站，做完一次就找不到结果。这个项目把常见的性格与心理测评集中到一个应用里，统一记录历史结果，并用图表呈现变化。\n\n## 做了什么\n\n- **9 套测评**：MBTI、大五人格（OCEAN）、DISC、九型人格、霍兰德职业兴趣（RIASEC）、EQ、学习风格（VARK）、心理韧性与性取向光谱。\n- **即时可视化报告**：答完即出结果，包含维度条、雷达图、文字解读与建议。\n- **历史与趋势**：自动保存每次结果，支持趋势图对比、回看报告与清空历史。\n- **自动保存进度**：答题过程中自动保存，刷新页面可继续作答。\n- **中英双语**：界面与题库支持中文 / English 切换，缺失英文题库时自动回退中文。\n- **本地隐私**：无账号、无后端，答案、进度与结果只保存在浏览器 localStorage。\n- **现代界面**：极光渐变、毛玻璃卡片、粒子背景，支持浅色 / 深色主题与移动端。\n- **公开访问**：移除激活码与访问密码，打开网址即可使用全部测评；通过 GitHub Actions 自动部署到 GitHub Pages。\n\n## 技术栈\n\nVue 3 · Vue Router · Vue I18n · Element Plus · Chart.js · vue-chartjs · marked · Vite",
       "highlights": [
-        "覆盖 MBTI、大五人格、DISC、九型人格等多种测评",
-        "Chart.js 结果可视化与历史记录",
-        "激活码访问与中英文界面",
-        "GitHub Actions 自动部署"
+        "覆盖 MBTI、大五人格、DISC、九型人格、霍兰德、EQ 等 9 套测评",
+        "即时可视化报告与历史趋势图，自动保存答题进度",
+        "中英双语界面，结果仅保存在浏览器本地",
+        "移除激活码与密码，GitHub Pages 公开访问"
       ],
       "tags": [
         "Vue 3",
@@ -243,16 +243,16 @@
         "心理测评",
         "可视化"
       ],
-      "status": "进行中",
+      "status": "已上线",
       "year": "2026",
       "role": "设计 / 开发",
-      "link": "",
+      "link": "https://1404413577.github.io/test-mbti/",
       "repo": "https://github.com/1404413577/test-mbti",
       "cover": "cobalt",
       "featured": false,
       "order": 6,
       "createdAt": "2026-03-10T09:00:00.000Z",
-      "updatedAt": "2026-05-27T09:51:29.000Z"
+      "updatedAt": "2026-12-28T18:43:19.595Z"
     },
     {
       "id": "p-quiz-system",

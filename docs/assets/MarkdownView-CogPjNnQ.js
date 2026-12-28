@@ -1,1 +1,0 @@
-import{H as e,K as t,R as n,X as r,d as i}from"./index-BUqRN8LI.js";var a=[`innerHTML`],o=t({__name:`MarkdownView`,props:{source:{}},setup(t){let o=t,s=n(()=>i(o.source));return(t,n)=>(r(),e(`div`,{class:`prose`,innerHTML:s.value.html},null,8,a))}});export{o as t};
